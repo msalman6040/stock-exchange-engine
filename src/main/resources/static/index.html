@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SalX Exchange</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">SX</span> SalX Exchange</div>
+  <div class="feed"><span id="feedDot" class="dot"></span><span id="feedText">Connecting…</span></div>
+  <div class="stats"><span>Orders <b id="statOrders">0</b></span><span>Trades <b id="statTrades">0</b></span></div>
+</header>
+
+<nav id="tickerStrip" class="ticker-strip" aria-label="Symbols"></nav>
+
+<main class="grid">
+  <section class="card book-card">
+    <div class="card-head"><h2>Order book</h2><span id="bookSymbol" class="muted"></span></div>
+    <div class="book-cols"><span>Price</span><span>Size</span><span>Orders</span></div>
+    <div id="asks" class="book-side asks"></div>
+    <div id="spread" class="spread">—</div>
+    <div id="bids" class="book-side bids"></div>
+  </section>
+
+  <section class="center">
+    <div class="card chart-card">
+      <div class="card-head">
+        <div>
+          <h2 id="chartTitle">—</h2>
+          <span id="chartName" class="muted"></span>
+        </div>
+        <div class="quote">
+          <span id="lastPrice" class="last">—</span>
+          <span id="change" class="change">—</span>
+        </div>
+      </div>
+      <div class="ohlc" id="ohlc"></div>
+      <canvas id="chart" height="300"></canvas>
+    </div>
+    <div class="card tape-card">
+      <div class="card-head"><h2>Trades</h2><span class="muted">Time · Price · Size</span></div>
+      <div id="tape" class="tape"></div>
+    </div>
+  </section>
+
+  <section class="right">
+    <form id="orderForm" class="card order-card" autocomplete="off">
+      <div class="card-head"><h2>Place order</h2></div>
+      <label>Trader ID <input id="trader" required maxlength="32" pattern="[A-Za-z0-9_-]{1,32}"></label>
+      <div class="side-toggle" role="group" aria-label="Side">
+        <button type="button" id="buyBtn" class="side buy active">Buy</button>
+        <button type="button" id="sellBtn" class="side sell">Sell</button>
+      </div>
+      <div class="row">
+        <label>Type
+          <select id="type"><option value="LIMIT">Limit</option><option value="MARKET">Market</option></select>
+        </label>
+        <label>Time in force
+          <select id="tif">
+            <option value="GTC">GTC</option><option value="IOC">IOC</option><option value="FOK">FOK</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Price ($) <input id="price" type="number" step="0.01" min="0.01"></label>
+        <label>Quantity <input id="qty" type="number" step="1" min="1" value="100" required></label>
+      </div>
+      <button id="submitBtn" class="submit buy" type="submit">Buy</button>
+      <p id="orderMsg" class="msg" role="status"></p>
+    </form>
+
+    <div class="card">
+      <div class="card-head"><h2>My open orders</h2><span id="myCount" class="muted"></span></div>
+      <table class="orders">
+        <thead><tr><th>ID</th><th>Sym</th><th>Side</th><th>Price</th><th>Left</th><th></th></tr></thead>
+        <tbody id="myOrders"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  Demo exchange with fictional symbols. Market-maker bots provide liquidity.
+  <a href="/swagger-ui.html">API docs</a>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
